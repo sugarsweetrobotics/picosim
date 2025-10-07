@@ -1,8 +1,7 @@
-fastapi
-uvicorn
-numpy
-PyYAML
-python-multipart
+# fastapi
+# uvicorn
+# numpy
+# PyYAML
+# ypython-multipart
 pyproj
 colorlog
-coloredlogs

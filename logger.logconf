@@ -29,13 +29,13 @@ handlers:
     level: DEBUG
     formatter: color_robot_format
     stream: ext://sys.stdout
-  file:
-    class : logging.handlers.RotatingFileHandler
-    formatter: robot_format
-    filename: logs/sim_robot0.log
-    maxBytes: 1024
-    backupCount: 3
-    # stream: ext://sys.stderr
+  #file:
+  #  class : logging.handlers.RotatingFileHandler
+  ##  formatter: robot_format
+  #  filename: logs/sim_robot0.log
+  #  maxBytes: 1024
+  #  backupCount: 3
+  #  # stream: ext://sys.stderr
 loggers:
   main:
     level: INFO
