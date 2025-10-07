@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PicoSim</title>
+  <link href="/static/css/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.0/dist/leaflet.css" />
+  <link rel="stylesheet" type="text/css" href="/static/css/main.css"></link>
+  <script type="text/javascript" src="/static/js/js-yaml/js-yaml.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.3.0/dist/leaflet.js"></script>
+  <script src="/static/js/leaflet.rotatedMarker/leaflet.rotatedMarker.js" type="text/javascript"></script>
+  <script type="text/javascript" src="/static/js/robot.js"></script>
+  <script type="text/javascript" src="/static/js/ud.js"></script>
+  <script type="text/javascript" src="/static/js/view.js"></script>
+  <script type="text/javascript" src="/static/js/picosim.js"></script>
+  <script type="text/javascript" src="/static/js/main.js"></script>
+  <script>
+var selectedRobotId = 0;
+
+function onButtonCheckRobot(id) {
+  selectedRobotId = id;
+}
+
+  </script>
+</head>
+<body style="margin:0">
+  <div class="top-menu">
+    <!-- <p class="manual-link"><img width="200px" src="/static/images/ssr_logo.png" /></p> -->
+    <div class="version-area" id="top_version_server">PicoSim</div>
+    <div class="version-area" id="top_version_script"></div>
+    <div class="version-area" id="top_version_front">フロントバージョン:1.0.0</div>
+  </div>
+  <div class="bottom-bar">
+    <div style="position: relative; float: inline-end;">
+      <div class="clock" id="clock_div">時計です</div>
+    </div>
+    <ul>
+      <li>
+        <div class="robot-name" id="robot0_name_div" >ロボット0</div>
+        <div class="battery-meter" id="robot0_battery_div">電源電圧です</div>
+        <div class="pos-text" id="robot0_position_div">位置です</div>
+      </li>
+      <li>
+        <div class="robot-name" id="robot1_name_div">ロボット1</div>
+        <div class="battery-meter" id="robot1_battery_div">電源電圧です</div>
+        <div class="pos-text" id="robot1_position_div">位置です</div>
+      </li>
+      <li>
+        <div class="robot-name" id="robot2_name_div" >ロボット2</div>
+        <div class="battery-meter" id="robot2_battery_div">電源電圧です</div>
+        <div class="pos-text" id="robot2_position_div">位置です</div>
+      </li>
+    </ul>
+  </div>
+
+  <div id="message_toast">
+    <div id="message_toast_content">これは確認ダイアログです。</div>
+  </div>
+
+  <div id="message_dialog">
+    <div id="message_dialog_title">確認ダイアログ</div>
+    <div id="message_dialog_content">これは確認ダイアログです。</div>
+    <div id="message_dialog_button_region">
+      <!----
+      <button class="message-dialog-button" id="message_dialog_button_cancel" onclick="onMessageDialogClickCancel()">CANCEL</button>
+      <button class="message-dialog-button" id="message_dialog_button_ok" onclick="onMessageDialogClickOK()">OK</button>
+      -->
+    </div>
+  </div>
+
+  <div class="control-menu">
+    <div class="control-box-left">
+      <button class="control-button" onclick="onVelocityButtonClick(0, 0, 0, 0.5)"><img width="40px"  src="/static/images/restart_alt_FILL0_wght400_GRAD0_opsz48.png"></button>
+      <button class="control-button" onclick="onVelocityButtonClick(0, 1.0, 0, 0)"><img width="40px"  src="/static/images/arrow_upward_FILL0_wght400_GRAD0_opsz48.png"></button>
+      <button class="control-button" onclick="onVelocityButtonClick(0, 0, 0, -0.5)"><img width="40px"  src="/static/images/restart_alt_FILL0_wght400_GRAD0_opsz48.png" style="transform: scale(-1, 1);"></button>
+      <br />
+      <button class="control-button" onclick="onVelocityButtonClick(0, 0, 1.0, 0)"><img width="40px"  src="/static/images/arrow_back_FILL0_wght400_GRAD0_opsz48.png"></button>
+      <button class="control-button" onclick="onVelocityButtonClick(0, 0, 0, 0)">停止</button>
+      <button class="control-button" onclick="onVelocityButtonClick(0, 0, -1.0, 0)"><img width="40px"  src="/static/images/arrow_forward_FILL0_wght400_GRAD0_opsz48.png"></button>
+      <br />
+      <!-- <button class="control-button" onclick="onVelocityButtonClick(0, 0, 0, 0.5)">ROT_L</button> -->
+      <button class="control-button" onclick="onVelocityButtonClick(0, -1.0, 0, 0)"><img width="40px"  src="/static/images/arrow_downward_FILL0_wght400_GRAD0_opsz48.png"></button>
+      <!-- <button class="control-button" onclick="onVelocityButtonClick(0, 0, 0, -0.5)">ROT_R</button> -->
+    </div>
+  </div>
+  <div class="message-box">
+    <div id='message_box_content' class="message-box-content"></div>
+  </div>
+
+  <div id="mapcontainer" style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;"></div>
+  <script src="/static/js/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

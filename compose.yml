@@ -1,0 +1,23 @@
+services:
+  picosim:
+    container_name: picosim-dev
+    environment:
+      - PICOSIM_ROBOT0=Robot0
+      - PICOSIM_ROBOT0_INITIAL_POSE=[0., 0., 0.]
+
+      - PICOSIM_ROBOT1=Robot1
+      - PICOSIM_ROBOT1_INITIAL_POSE=[15., 0., 0.]
+
+      - PICOSIM_ROBOT2=Robot2
+      - PICOSIM_ROBOT2_INITIAL_POSE=[0., 15., 0.]
+    command: sleep infinity
+    build:
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    restart: always
+    volumes:
+      - ./:/code/
+    working_dir:
+      /code
+    ports:
+      - 8080:8080

@@ -1,0 +1,14 @@
+logger:
+  config: logger.logconf
+  level: DEBUG
+
+web:
+  port: 8080
+
+update:
+  rate: 10.0
+
+simulator: {}
+
+
+controller : {}

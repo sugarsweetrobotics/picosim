@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+numpy
+PyYAML
+python-multipart
+pyproj
+colorlog
+coloredlogs
